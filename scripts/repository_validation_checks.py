@@ -84,6 +84,11 @@ def manifest_hashes(root: Path) -> tuple[dict[Path, str], list[Issue]]:
     return entries, issues
 
 
+def core_file_hash(path: Path) -> str:
+    """Hash a sealed text file after normalizing Git's CRLF checkout conversion."""
+    return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def check_core_hashes(root: Path) -> list[Issue]:
     """Check both the manifest and actual files against v1.0.0's fixed hashes."""
     manifest, issues = manifest_hashes(root)
@@ -95,7 +100,7 @@ def check_core_hashes(root: Path) -> list[Issue]:
         target = root / path
         if not target.is_file():
             issues.append(Issue(path, "Sealed core file is missing."))
-        elif sha256(target.read_bytes()).hexdigest() != baseline_hash:
+        elif core_file_hash(target) != baseline_hash:
             issues.append(Issue(path, "SHA-256 does not match the v1.0.0 baseline."))
     return issues
 
