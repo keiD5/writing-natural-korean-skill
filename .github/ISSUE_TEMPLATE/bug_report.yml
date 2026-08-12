@@ -1,0 +1,68 @@
+name: Bug report / 버그 신고
+description: Report reproducible behavior using a synthetic, non-sensitive example.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        실제 원고, 비밀번호, 토큰, 인증키, 개인식별정보, 내부 경로를 넣지 마세요.
+        Use only a synthetic, non-sensitive example.
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating system / 운영체제
+      options:
+        - macOS
+        - Windows
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: codex-environment
+    attributes:
+      label: Codex environment and version / Codex 환경과 버전
+      description: e.g., Codex app or CLI, plus version if known. Do not include account details.
+      placeholder: Codex CLI 0.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Reproduction steps / 재현 단계
+      description: List the smallest steps that reproduce the behavior.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior / 기대 결과
+    validations:
+      required: true
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Actual behavior / 실제 결과
+    validations:
+      required: true
+  - type: textarea
+    id: synthetic-sample
+    attributes:
+      label: Minimal synthetic sample / 최소 합성 예시
+      description: Replace all real manuscript, names, identifiers, paths, and secrets. If none is safe to share, explain why without revealing it.
+      placeholder: A fictional, minimized sample only.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: Privacy and security / 개인정보와 보안
+      options:
+        - label: I removed private manuscript text, personal data, internal paths, passwords, tokens, keys, and other secrets.
+          required: true

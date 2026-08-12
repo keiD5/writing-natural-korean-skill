@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support scope / 지원 범위
+    url: https://github.com/keiD5/writing-natural-korean-skill/blob/main/SUPPORT.md
+    about: Read the support and privacy boundaries before filing an issue.
