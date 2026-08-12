@@ -1,0 +1,50 @@
+name: Validate community-ready skill
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+
+      - name: Set up Python
+        uses: actions/setup-python@e797f83bcb11b83ae66e0230d6156d7c80228e7c # v6.0.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.8.16"
+
+      - name: Install development dependencies
+        run: uv sync --locked --dev
+
+      - name: Run tests
+        run: uv run --frozen pytest
+
+      - name: Run Ruff
+        run: uv run --frozen ruff check scripts tests
+
+      - name: Run basedpyright
+        run: uv run --frozen basedpyright scripts tests
+
+      - name: Validate repository and simulated installation
+        run: uv run --frozen python scripts/validate_repository.py --simulate-install
