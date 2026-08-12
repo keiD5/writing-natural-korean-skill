@@ -82,27 +82,46 @@ if (Test-Path $skill) { exit 1 }
 """
 
 
+def powershell_lifecycle_command(
+    script_path: Path,
+    temporary_root: Path,
+    initial_source: Path,
+    updated_source: Path,
+) -> list[str]:
+    """Build a file-mode PowerShell invocation that preserves path arguments."""
+    return [
+        "pwsh",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        str(script_path),
+        str(temporary_root),
+        str(initial_source),
+        str(updated_source),
+    ]
+
+
 def run_native_lifecycle(
     temporary_root: Path, initial_source: Path, updated_source: Path
 ) -> None:
     """Execute the platform-native documented install shape against safe targets."""
-    command = (
-        [
-            "pwsh",
-            "-NoProfile",
-            "-NonInteractive",
-            "-Command",
-            powershell_lifecycle_script(),
+    if platform.startswith("win"):
+        script_path = temporary_root / "install-lifecycle.ps1"
+        script_path.write_text(powershell_lifecycle_script(), encoding="utf-8")
+        command = powershell_lifecycle_command(
+            script_path, temporary_root, initial_source, updated_source
+        )
+    else:
+        command = [
+            "sh",
+            "-c",
+            posix_lifecycle_script(),
+            "sh",
+            str(temporary_root),
+            str(initial_source),
+            str(updated_source),
         ]
-        if platform.startswith("win")
-        else ["sh", "-c", posix_lifecycle_script(), "sh"]
-    )
-    run(
-        [*command, str(temporary_root), str(initial_source), str(updated_source)],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    run(command, check=True, capture_output=True, text=True)
 
 
 def check_native_install_lifecycle(repository: Path) -> list[Issue]:
