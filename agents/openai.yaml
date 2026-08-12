@@ -1,0 +1,4 @@
+interface:
+  display_name: "한국어다운 글쓰기"
+  short_description: "한국어 논픽션의 뜻과 목소리를 지키며 자연스럽게 퇴고합니다"
+  default_prompt: "Use $writing-natural-korean to diagnose or revise this Korean passage while preserving its facts, meaning, voice, and honorific register."
