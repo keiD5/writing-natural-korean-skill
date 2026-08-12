@@ -6,7 +6,10 @@ from struct import pack
 
 import pytest
 from scripts.repository_validation import validate_repository
-from scripts.repository_validation_install import check_native_install_lifecycle
+from scripts.repository_validation_install import (
+    check_native_install_lifecycle,
+    powershell_lifecycle_command,
+)
 from scripts.repository_validation_models import (
     CORE_FILES,
     CORE_HASHES,
@@ -64,6 +67,50 @@ def test_validation_passes_when_repository_has_safe_complete_structure(
 
     # Then: every machine-consumed repository contract passes.
     assert_valid(result)
+
+
+def test_validation_accepts_sealed_core_files_with_windows_line_endings(
+    tmp_path: Path,
+) -> None:
+    # Given: a valid repository checked out with Windows CRLF line endings.
+    write_valid_repository(tmp_path)
+    source_root = Path(__file__).resolve().parents[1]
+    for relative_path in CORE_FILES:
+        canonical = (source_root / relative_path).read_bytes().replace(b"\r\n", b"\n")
+        (tmp_path / relative_path).write_bytes(canonical.replace(b"\n", b"\r\n"))
+
+    # When: the full validator checks the line-ending-translated checkout.
+    result = validate_repository(tmp_path)
+
+    # Then: the sealed contents retain their v1.0.0 identity.
+    assert_valid(result)
+
+
+def test_powershell_lifecycle_command_passes_paths_in_file_mode(
+    tmp_path: Path,
+) -> None:
+    # Given: PowerShell lifecycle paths that can contain Windows-special characters.
+    script_path = tmp_path / "lifecycle.ps1"
+    temporary_root = tmp_path / "temporary root"
+    initial_source = temporary_root / "initial source"
+    updated_source = temporary_root / "updated source"
+
+    # When: the Windows lifecycle command is constructed.
+    command = powershell_lifecycle_command(
+        script_path, temporary_root, initial_source, updated_source
+    )
+
+    # Then: PowerShell receives the script and each lifecycle path as file arguments.
+    assert command == [
+        "pwsh",
+        "-NoProfile",
+        "-NonInteractive",
+        "-File",
+        str(script_path),
+        str(temporary_root),
+        str(initial_source),
+        str(updated_source),
+    ]
 
 
 def test_native_install_lifecycle_restores_backup_then_removes_temporary_skill(
