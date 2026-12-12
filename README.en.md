@@ -1,86 +1,66 @@
-# writing-natural-korean
+# Natural Korean Writing
 
-[한국어](README.md) | [English](README.en.md)
+[한국어](README.md) · **English** · [Install and update](docs/INSTALL.en.md) · [Compare examples](examples/README.en.md)
 
 ![Natural Korean Writing · 한국어다운 글쓰기](assets/social-preview.png)
 
-A Codex Agent Skill for diagnosing and revising Korean nonfiction naturally while preserving facts and the author’s voice.
+**Turn scattered notes into a Korean story, or give a finished draft a light edit.** This Codex skill works with Korean essays, interviews, notices and reports.
 
-## What it is
+`2.0.0-rc.4` · Release candidate · [Changelog](CHANGELOG.md)
 
-`writing-natural-korean` works with existing Korean nonfiction, work cases, memoirs, and guides. It is an editing aid rather than a tool for inventing polished prose: it first protects the source facts, evidence level, actor and order of actions, uncertainty, and the author’s voice.
+## Start with three notes
 
-## Why it is different
-
-- It does not add successes, emotions, motives, numbers, or causal claims that are absent from the source.
-- It distinguishes what the author directly checked, learned through someone else, found in a record, and has not yet verified.
-- It does not turn a beginner’s uncertainty or tentative judgment into an expert success story.
-- A diagnosis request produces no revised passage; revision happens only when you ask to revise the supplied paragraph.
-
-## 3-minute quick start
-
-**Officially tested: OpenAI Codex only.** Other Agent Skills hosts have not yet been tested.
-
-In a new Codex conversation, we recommend asking:
-
-```text
-$skill-installer
-
-Install https://github.com/keiD5/writing-natural-korean-skill as writing-natural-korean.
-```
-
-For copy-and-paste commands for macOS Terminal and Windows PowerShell, an existing-install backup, and a manual fallback, read the [installation guide](docs/INSTALL.en.md).
-
-## First use
-
-Restart Codex completely after installation. In a new conversation, invoke the skill like this:
+After installation, paste this into Codex. It asks for a short essay in the writer’s voice, with no commentary.
 
 ```text
 $writing-natural-korean
+아래 메모를 짧은 수필로 엮어 줘. 내 말투로, 본문만.
 
-Diagnose the Korean-expression problems in the paragraph below. Do not write a revised passage;
-give only the core message, expression problems, and revision order.
-
-[paragraph]
+- 이사 온 날 아버지가 벽에 못을 하나 박았다.
+- 시계는 두 번 바꿨다.
+- 못은 아직 그 못이다.
 ```
 
-For a diagnosis request, a normal result contains only the three Korean sections `핵심 메시지 / 표현 문제 / 수정 순서` (“Core message / Expression problems / Revision order”). If the skill is missing or reports a `references` error, start with [troubleshooting](docs/INSTALL.en.md#troubleshooting).
+One possible result:
 
-## Real examples
+> 시계는 두 번 바꿨다. 못은 아직 그 못이다.
+>
+> 이사 온 날 아버지가 벽에 박은 못.
 
-[The examples](examples/README.en.md) contain three privacy-safe synthetic inputs and representative output shapes:
+The writer has changed the clock twice. The nail is still the one their father put in the wall on moving day. The piece closes on that image without inventing a motive or a date.
 
-- diagnosis only;
-- revision that preserves facts and the author’s voice; and
-- a pre-publication boundary check for identifying clues.
+## Choose the scope of the edit
 
-Example outputs are not fixed-answer guarantees. Wording may vary with the model and the input.
+| Ask for | What the skill does |
+|---|---|
+| “Turn these notes into a short Korean essay.” | **Restructure · 재구성** — choose a scene and shape the opening, development and ending. |
+| “Keep the order and smooth out the writing.” | **Line edit · 퇴고** — trim repetition and improve flow. |
+| “Fix Korean spacing only.” | **Proofread · 교정** — correct only what you asked for. |
 
-## Supported scope
+You can also ask for a diagnosis without a rewrite, or review identifying details across text and images before sharing. [See three edits of the same passage](examples/README.en.md).
 
-This skill supports diagnosis and revision of an existing paragraph that you provide. It is intended for Korean nonfiction where the boundary between facts, evidence, and voice matters, including essays, memoirs, work cases, and technical explanations.
+## Install
 
-It does not support:
+Paste this into **Codex chat** for a first install. If you already have the skill, [back up your copy before updating](docs/INSTALL.en.md#update).
 
-- ghostwriting a new text, chapter, or entire book without source material;
-- imitation of a living author’s style;
-- fact-checking beyond the material you supply; or
-- professional legal, medical, security, or privacy review.
+```text
+$skill-installer
+Install https://github.com/keiD5/writing-natural-korean-skill from main.
+Use path . and name writing-natural-korean. If already installed, stop and show its location.
+```
 
-## Limitations
+On your next turn, type `$writing-natural-korean` and try the example above. Restart Codex if the skill does not appear. [Mac and Windows instructions and troubleshooting](docs/INSTALL.en.md)
 
-Generative-model results vary by input and runtime. This skill is not a fact-checking service; a person who knows the source material must make the final review for an important public document. Do not put passwords, tokens, API keys, payment data, real internal paths, or private source text in prompts, issues, or examples.
+## How it handles evidence and voice
 
-## Validation
+- The skill checks whether two notes really refer to the same person or object. It distinguishes sequence from cause.
+- It separates what the author saw, what others reported and what the author can put on record.
+- It preserves pauses and repetition that give a joke its timing. A request for diagnosis alone gets no replacement draft.
 
-The [validation method](docs/VALIDATION.en.md) describes the evidence and its limits. Model-behavior evaluation uses a finite set of synthetic inputs, while repository checks separately verify file structure and installation restoration. This README does not claim that remote CI has run and shows no CI badge.
+If you depend on the old v1 diagnostic format, name the sections and their order in your request. Output varies with the input and model. Check important claims against your sources. Keep private drafts and personal data out of public issues.
 
-## Contributing and support
+## Verification and community
 
-See [contributing](CONTRIBUTING.md) for small improvements and bug reports, [security](SECURITY.md) for rules that keep sensitive details out of public issues, [support](SUPPORT.md) for the support boundary, and the [changelog](CHANGELOG.md) for version-by-version changes.
+[What is tested](docs/VALIDATION.en.md) · [Checks](https://github.com/keiD5/writing-natural-korean-skill/actions/workflows/validate.yml) · [Support](SUPPORT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 
-If this helps, please star the repository to follow updates.
-
-## License
-
-[MIT License](LICENSE)
+If the skill helps you, consider giving it a **Star**. When suggesting improvements, use a short fictional example.

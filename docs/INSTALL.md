@@ -1,251 +1,116 @@
-# 설치·업데이트·제거 안내
+# 설치와 업데이트
 
-[한국어](INSTALL.md) | [English](INSTALL.en.md)
+[한국어](INSTALL.md) · [English](INSTALL.en.md) · [처음으로](../README.md)
 
-이 안내는 **OpenAI Codex에서만 공식적으로 시험했습니다.** 다른 Agent Skills 호스트에서는 설치·동작을 확인하지 않았습니다.
+대상은 Codex용 `writing-natural-korean`입니다. `main`의 스킬 버전은 `2.0.0-rc.4`입니다. 이미 쓰고 있다면 [업데이트](#업데이트)부터 읽으세요. 처음 설치할 때는 아래 세 방법 중 하나만 선택하세요.
 
-## 1. 시작 전 확인
+## 1. Codex 대화창에서 설치
 
-현재 설치 폴더는 MacBook에서는 `~/.codex/skills/writing-natural-korean`, 회사 Windows PowerShell에서는 `$env:USERPROFILE\.codex\skills\writing-natural-korean`입니다. 같은 이름의 폴더가 있으면 설치 도우미가 덮어쓰지 않고 멈춥니다. 먼저 폴더 존재를 확인하고, 있다면 날짜가 붙은 백업을 만드세요.
-
-아래 명령은 **현재 로컬 컴퓨터** 기준입니다. 회사 Windows에서는 PowerShell을 열어 실행하세요. 회사 보안 정책이나 프록시가 GitHub 접근을 막으면 정책을 우회하지 말고 [문제 해결](#문제-해결)의 절차를 따르세요.
-
-## 2. 권장 방법: Codex에서 설치
-
-Codex의 새 대화에서 아래 요청을 먼저 사용하세요.
+아래 요청을 Codex 대화창에 붙여 넣으세요. 설치 도우미가 같은 이름의 폴더를 발견하면 기존 위치를 확인하세요.
 
 ```text
 $skill-installer
-
-Install https://github.com/keiD5/writing-natural-korean-skill as writing-natural-korean.
+Install https://github.com/keiD5/writing-natural-korean-skill from main.
+Use path . and name writing-natural-korean. If already installed, stop and show its location.
 ```
 
-이는 Codex의 설치 도우미에 GitHub 저장소 URL과 설치 이름을 주는 방법입니다. 설치 도우미가 내부에서 실행하는 명령은 아래 형식과 같습니다. 보통 사용자가 이 줄을 직접 입력할 필요는 없습니다.
+이 저장소는 최상위에 `SKILL.md`가 있습니다. 도우미로 `--path .`을 선택하면 문서·테스트 등도 복사될 수 있습니다. 실행에 필요한 파일만 원하면 3번 방법을 쓰세요.
+
+## 2. 설치 도우미를 직접 실행
+
+Codex에 설치 도우미가 있고 Python 3을 사용할 수 있을 때 선택하세요. 아래 명령은 도우미의 기본 위치를 사용합니다. 사용자 지정 `CODEX_HOME`이 있으면 그 아래에서 찾습니다.
+
+### MacBook 터미널
+
+```bash
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean --ref main
+```
+
+### Windows PowerShell
+
+```powershell
+$codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
+$installer = Join-Path $codexDir 'skills\.system\skill-installer\scripts\install-skill-from-github.py'
+py -3 $installer --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean --ref main
+```
+
+위치가 다르거나 `py`를 찾을 수 없으면 1번이나 3번을 사용하세요. 회사에서 GitHub나 스크립트 실행을 제한하면 사내 IT 정책을 따르세요.
+
+특정 버전을 고정하려면 `--ref main`에서 `main`을 검토한 전체 커밋 SHA로 바꾸세요. 후보판 이름 자체가 Git 태그라는 뜻은 아닙니다. `v1.0.0`은 이전 버전입니다.
+
+## 3. 핵심 파일만 직접 설치
+
+1. [저장소](https://github.com/keiD5/writing-natural-korean-skill)에서 **Code → Download ZIP**을 누른 뒤 압축을 풉니다.
+2. Finder의 **이동 → 폴더로 이동**에서 `~/.agents/skills`을 열거나 Windows 파일 탐색기 주소창에 `%USERPROFILE%\.agents\skills`를 입력합니다. 없는 폴더는 만듭니다.
+3. 그 안에 빈 `writing-natural-korean` 폴더를 만들고 아래 구조로 파일을 복사합니다. 폴더를 한 겹 더 만들지 마세요.
 
 ```text
-install-skill-from-github.py --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean
+writing-natural-korean/
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
+└── references/
+    ├── meaning.md
+    ├── privacy.md
+    ├── reconstruction.md
+    └── voice.md
 ```
 
-설치 뒤 Codex를 완전히 종료한 뒤 다시 열고, [5. 첫 실행 확인](#5-첫-실행-확인)을 수행하세요.
+[공식 스킬 문서](https://developers.openai.com/codex/skills/)의 사용자 설치 경로와 일부 설치 도우미의 기본 경로가 다를 수 있습니다. 기존 설치가 있으면 그 경로 하나만 관리하세요.
 
-## 3. MacBook: Terminal에서 설치
+## 설치 확인
 
-### 3-1. 기존 폴더 확인과 백업
+다음 대화에서 아래 요청을 시도하세요. 목록에 나타나지 않으면 Codex를 다시 시작합니다.
+
+```text
+$writing-natural-korean
+띄어쓰기만 고쳐 줘. 본문만 보내 줘.
+
+책을 한권 샀다. 한권만 사려고 했다.
+```
+
+기대하는 본문은 “책을 한 권 샀다. 한 권만 사려고 했다.”입니다. 같은 문장이 반복돼도 교정 범위를 넘어서 줄이지 않는지 보세요. 실제 로드 여부는 스킬 선택 표시와 아래 파일 위치도 함께 확인하세요.
+
+### MacBook에서 파일 찾기
 
 ```bash
-skill_dir="$HOME/.codex/skills/writing-natural-korean"
-test -e "$skill_dir" && printf 'Existing skill: %s\n' "$skill_dir"
+for skill_root in "${CODEX_HOME:-$HOME/.codex}/skills" "$HOME/.agents/skills"; do
+  skill_dir="$skill_root/writing-natural-korean"
+  if [ -f "$skill_dir/SKILL.md" ]; then
+    printf '%s\n' "$skill_dir"
+    grep '^  version:' "$skill_dir/SKILL.md"
+  fi
+done
 ```
 
-위 명령이 기존 경로를 출력하면, 설치·업데이트·롤백 전에 다음처럼 백업합니다.
-
-```bash
-backup_dir="$HOME/.codex/skills/writing-natural-korean.backup-$(date +%Y%m%d-%H%M%S)"
-test ! -e "$backup_dir" || { printf 'Backup already exists: %s\n' "$backup_dir"; exit 1; }
-cp -R "$HOME/.codex/skills/writing-natural-korean" "$backup_dir"
-printf 'Backup created: %s\n' "$backup_dir"
-```
-
-### 3-2. 공식 도우미 명령
-
-기존 설치 폴더가 있으면 위 백업을 확인한 뒤 해당 **정확한** `writing-natural-korean` 폴더만 제거해야 설치 도우미를 다시 실행할 수 있습니다.
-
-```bash
-skill_dir="$HOME/.codex/skills/writing-natural-korean"
-test -e "$skill_dir" && rm -rf "$skill_dir"
-python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean
-```
-
-`Installed writing-natural-korean to ...`가 보이면 설치가 끝난 것입니다.
-
-### 3-3. 수동 설치 대안
-
-설치 도우미를 사용할 수 없지만 GitHub와 `git`에는 접근할 수 있을 때만 사용하세요. 위 3-1의 확인과 백업을 먼저 마쳐야 합니다.
-
-```bash
-manual_dir="$(mktemp -d)"
-git clone --depth 1 https://github.com/keiD5/writing-natural-korean-skill.git "$manual_dir/source"
-mkdir -p "$HOME/.codex/skills"
-cp -R "$manual_dir/source" "$HOME/.codex/skills/writing-natural-korean"
-```
-
-복사 뒤에는 `SKILL.md`, `agents/`, `references/`가 모두 있는지 [5. 첫 실행 확인](#5-첫-실행-확인)에서 확인합니다. 임시 폴더는 확인이 끝날 때까지 남겨 두면 원인을 살피기 쉽습니다.
-
-## 4. 회사 Windows: PowerShell에서 설치
-
-### 4-1. 기존 폴더 확인과 백업
+### Windows에서 파일 찾기
 
 ```powershell
-$skillDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean"
-if (Test-Path $skillDir) { Write-Host "Existing skill: $skillDir" }
+$codexDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
+$roots = @((Join-Path $codexDir 'skills'), (Join-Path $env:USERPROFILE '.agents\skills'))
+foreach ($root in $roots) {
+    $folder = Join-Path $root 'writing-natural-korean'
+    $entry = Join-Path $folder 'SKILL.md'
+    if (Test-Path -LiteralPath $entry -PathType Leaf) {
+        Write-Output $folder
+        Select-String -LiteralPath $entry -Pattern '^  version:'
+    }
+}
 ```
 
-위 명령이 기존 경로를 출력하면, 설치·업데이트·롤백 전에 다음처럼 백업합니다.
+설치 폴더 위치와 버전을 확인합니다. v1은 버전 줄이 없을 수 있습니다. 결과가 두 개라면 사용할 한 곳을 정하고 나머지는 검색 경로 밖에 보관하세요.
 
-```powershell
-$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-$backupDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean.backup-$stamp"
-if (Test-Path $backupDir) { throw "Backup already exists: $backupDir" }
-Copy-Item $skillDir -Destination $backupDir -Recurse
-Write-Host "Backup created: $backupDir"
-```
+## 업데이트
 
-### 4-2. 공식 도우미 명령
+1. 위 방법으로 현재 폴더를 찾습니다. 새 파일은 먼저 별도 위치에 준비하세요.
+2. Finder 또는 파일 탐색기에서 기존 `writing-natural-korean` 폴더만 문서 폴더 안의 새 날짜별 백업 폴더로 옮깁니다. 백업 안에서 `SKILL.md`와 하위 폴더가 열리는지 확인하세요.
+3. 기존 설치 방식으로 빈 자리에 새 버전을 설치합니다. v1의 참고자료와 새 파일을 섞지 마세요. 설치 확인 예제를 다시 실행하세요.
 
-기존 설치 폴더가 있으면 위 백업을 확인한 뒤 해당 **정확한** `writing-natural-korean` 폴더만 제거해야 설치 도우미를 다시 실행할 수 있습니다.
+## 복원과 제거
 
-```powershell
-$skillDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean"
-if (Test-Path $skillDir) { Remove-Item $skillDir -Recurse -Force }
-py "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" `
-  --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean
-```
+문제가 생기면 새 폴더를 별도 위치로 옮긴 다음, 백업한 `writing-natural-korean` 폴더를 원래 자리에 되돌립니다. 제거만 원하면 해당 스킬 폴더를 검색 경로 밖으로 옮겨 보관하세요. 다른 스킬과 상위 폴더는 그대로 둡니다. Codex를 다시 열어 선택 목록과 파일 위치를 확인하세요.
 
-`Installed writing-natural-korean to ...`가 보이면 설치가 끝난 것입니다.
+## 문제 해결
 
-### 4-3. 수동 설치 대안
-
-설치 도우미를 사용할 수 없지만 GitHub와 `git`에는 접근할 수 있을 때만 사용하세요. 위 4-1의 확인과 백업을 먼저 마쳐야 합니다.
-
-```powershell
-$skillDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean"
-$manualDir = Join-Path $env:TEMP ("writing-natural-korean-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
-git clone --depth 1 https://github.com/keiD5/writing-natural-korean-skill.git "$manualDir\source"
-New-Item -ItemType Directory -Force (Join-Path $env:USERPROFILE ".codex\skills") | Out-Null
-Copy-Item "$manualDir\source" $skillDir -Recurse
-```
-
-복사 뒤에는 `SKILL.md`, `agents/`, `references/`가 모두 있는지 [5. 첫 실행 확인](#5-첫-실행-확인)에서 확인합니다. 임시 폴더는 확인이 끝날 때까지 남겨 두면 원인을 살피기 쉽습니다.
-
-## 5. 첫 실행 확인
-
-1. Codex를 완전히 종료한 뒤 다시 엽니다.
-2. 새 대화에서 아래를 입력합니다.
-
-   ```text
-   $writing-natural-korean
-
-   아래 문단을 진단해 주세요. 수정 원고는 쓰지 말고 핵심 메시지,
-   표현 문제, 수정 순서만 알려 주세요.
-
-   [합성 문단]
-   ```
-
-3. 한국어 라벨 `핵심 메시지`, `표현 문제`, `수정 순서`가 보이고 수정 원고가 나오지 않으면 기본 동작이 확인된 것입니다.
-4. 파일도 확인합니다.
-
-   MacBook Terminal:
-
-   ```bash
-   test -f "$HOME/.codex/skills/writing-natural-korean/SKILL.md" \
-     && test -d "$HOME/.codex/skills/writing-natural-korean/agents" \
-     && test -d "$HOME/.codex/skills/writing-natural-korean/references" \
-     && echo "Required skill files are present."
-   ```
-
-   회사 Windows PowerShell:
-
-   ```powershell
-   Test-Path "$env:USERPROFILE\.codex\skills\writing-natural-korean\SKILL.md"
-   Test-Path "$env:USERPROFILE\.codex\skills\writing-natural-korean\agents"
-   Test-Path "$env:USERPROFILE\.codex\skills\writing-natural-korean\references"
-   ```
-
-저장소 개발자는 실제 홈 폴더 대신 임시 폴더에서 설치 복원을 검사합니다.
-
-```bash
-uv run scripts/validate_repository.py --simulate-install
-```
-
-## 6. 업데이트
-
-업데이트는 새 버전을 덮어쓰는 공사가 아니라, 기존 설치를 보관한 뒤 새 설치를 넣는 작업입니다.
-
-1. MacBook은 [3-1](#3-1-기존-폴더-확인과-백업), 회사 Windows는 [4-1](#4-1-기존-폴더-확인과-백업)로 백업합니다.
-2. 정확한 기존 `writing-natural-korean` 폴더만 제거합니다.
-3. [3-2](#3-2-공식-도우미-명령) 또는 [4-2](#4-2-공식-도우미-명령) 명령을 다시 실행합니다.
-4. Codex를 다시 시작하고 [5. 첫 실행 확인](#5-첫-실행-확인)을 다시 합니다.
-
-설치 도우미는 같은 대상 폴더가 있으면 멈추므로, 백업 없이 제거하지 마세요.
-
-## 7. 버전 고정
-
-기본 설치는 저장소의 기본 브랜치를 사용합니다. 재현이 중요하면 검증한 GitHub release tag 또는 전체 commit SHA를 `--ref`에 넣어 설치 버전을 고정하세요. 아래의 `v1.0.0`은 이 문서 작성 시점에 확인한 기존 태그 예시입니다. 새 릴리스를 가정하지 말고 GitHub의 Release 또는 commit 페이지에서 값을 확인한 뒤 바꾸세요.
-
-MacBook Terminal:
-
-```bash
-python3 "$HOME/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean --ref v1.0.0
-```
-
-회사 Windows PowerShell:
-
-```powershell
-py "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" `
-  --repo keiD5/writing-natural-korean-skill --path . --name writing-natural-korean --ref v1.0.0
-```
-
-기존 설치가 있으면 먼저 [6. 업데이트](#6-업데이트)의 백업·제거 순서를 적용해야 합니다.
-
-## 8. 롤백
-
-문제가 생기면 최신 설치를 사용하기 전에, 날짜가 붙은 백업 폴더를 원래 이름으로 되돌립니다. 백업 폴더 이름과 내용이 맞는지 먼저 확인하세요.
-
-MacBook Terminal:
-
-```bash
-skill_dir="$HOME/.codex/skills/writing-natural-korean"
-backup_dir="$HOME/.codex/skills/writing-natural-korean.backup-YYYYMMDD-HHMMSS"
-test -d "$backup_dir" || { printf 'Backup not found: %s\n' "$backup_dir"; exit 1; }
-test -e "$skill_dir" && rm -rf "$skill_dir"
-mv "$backup_dir" "$skill_dir"
-```
-
-회사 Windows PowerShell:
-
-```powershell
-$skillDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean"
-$backupDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean.backup-YYYYMMDD-HHMMSS"
-if (-not (Test-Path $backupDir -PathType Container)) { throw "Backup not found: $backupDir" }
-if (Test-Path $skillDir) { Remove-Item $skillDir -Recurse -Force }
-Move-Item $backupDir $skillDir
-```
-
-`YYYYMMDD-HHMMSS`는 3-1 또는 4-1에서 실제로 만든 백업 이름으로 바꿉니다. 롤백 뒤에도 Codex를 다시 시작하고 [5. 첫 실행 확인](#5-첫-실행-확인)을 실행하세요.
-
-## 9. 제거와 문제 해결
-
-### 제거
-
-더 이상 필요하지 않으면 정확한 스킬 폴더만 제거합니다. 원문·다른 스킬·`~/.codex` 전체를 지우지 마세요.
-
-MacBook Terminal:
-
-```bash
-skill_dir="$HOME/.codex/skills/writing-natural-korean"
-test -e "$skill_dir" && rm -rf "$skill_dir"
-test ! -e "$skill_dir" && echo "Skill folder removed."
-```
-
-회사 Windows PowerShell:
-
-```powershell
-$skillDir = Join-Path $env:USERPROFILE ".codex\skills\writing-natural-korean"
-if (Test-Path $skillDir) { Remove-Item $skillDir -Recurse -Force }
-if (-not (Test-Path $skillDir)) { Write-Host "Skill folder removed." }
-```
-
-제거 뒤 Codex를 완전히 다시 시작하고 새 대화에서 스킬이 더 이상 목록에 없거나 호출되지 않는지 확인하세요.
-
-### 문제 해결
-
-| 증상 | 확인 순서 |
-| --- | --- |
-| `command not found` 또는 `py`를 찾을 수 없음 | 1) Codex 안의 `$skill-installer` 방식부터 시도합니다. 2) MacBook은 `python3 --version`, Windows는 `py --version`으로 Python 실행기를 확인합니다. 3) 설치 도우미 경로가 없으면 수동 설치 대안을 사용합니다. |
-| 스킬이 목록에 없음 | 1) 설치 폴더 이름이 정확히 `writing-natural-korean`인지 확인합니다. 2) `SKILL.md`가 그 폴더 바로 아래 있는지 확인합니다. 3) Codex를 완전히 다시 시작하고 새 대화에서 호출합니다. |
-| `references`가 누락되었다는 오류 | 1) 설치 폴더 아래에 `references/`가 있는지 확인합니다. 2) 없다면 불완전한 설치이므로 폴더를 백업한 뒤 제거합니다. 3) 공식 도우미 또는 수동 설치로 저장소 전체를 다시 복사하고 첫 실행 확인을 반복합니다. |
-| 회사 보안 정책 때문에 GitHub에 접근할 수 없음 | 1) 오류 메시지와 접속 시각만 기록합니다. 2) 프록시·인증서·보안 정책을 우회하지 않습니다. 3) 회사 IT가 승인한 GitHub 접근 또는 승인된 내부 전달본을 요청합니다. 4) 전달본도 `SKILL.md`, `agents/`, `references/`를 확인한 뒤 설치합니다. |
-
-이 문서는 검증되지 않은 서드파티 `npx` 설치 명령을 권장 방법으로 싣지 않습니다.
+스킬이 보이지 않으면 폴더 이름과 바로 아래의 `SKILL.md`를 확인하세요. 참고자료 오류가 나면 네 개 파일을 모두 같은 버전에서 가져왔는지 확인하세요. 회사 Windows에서 접근이 막히면 차단된 단계만 기록하고 [지원 안내](../SUPPORT.md)를 참고하세요.

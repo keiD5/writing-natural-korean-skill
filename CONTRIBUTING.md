@@ -39,6 +39,10 @@ checked. For behavior changes, add or update an automated check where practical.
 - 유지보수자는 자원봉사 기준으로 검토합니다. 모든 제안의 병합이나 응답을 보장하지
   않습니다.
 
+For a core change, review the six required files in [Validation](docs/VALIDATION.en.md).
+Update the manifest and independent baseline only after reviewing the behavior.
+Include a synthetic example explaining the intended scope of the edit.
+
 ## Good first contribution / 처음 기여하기 좋은 범위
 
 오탈자, 깨진 링크, 합성 예시의 명확성, 설치 안내의 재현성처럼 독립적으로 검증할 수
