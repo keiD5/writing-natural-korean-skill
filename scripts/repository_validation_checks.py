@@ -79,7 +79,7 @@ def manifest_hashes(root: Path) -> tuple[dict[Path, str], list[Issue]]:
             )
     if set(entries) != set(CORE_FILES):
         issues.append(
-            Issue(HASH_MANIFEST, "Manifest must contain exactly five core files.")
+            Issue(HASH_MANIFEST, "Manifest must list exactly the required core files.")
         )
     return entries, issues
 
@@ -90,7 +90,7 @@ def core_file_hash(path: Path) -> str:
 
 
 def check_core_hashes(root: Path) -> list[Issue]:
-    """Check both the manifest and actual files against v1.0.0's fixed hashes."""
+    """Check the manifest and actual files against the pinned skill hashes."""
     manifest, issues = manifest_hashes(root)
     for path, baseline_hash in CORE_HASHES.items():
         if manifest.get(path) != baseline_hash:
@@ -101,7 +101,7 @@ def check_core_hashes(root: Path) -> list[Issue]:
         if not target.is_file():
             issues.append(Issue(path, "Sealed core file is missing."))
         elif core_file_hash(target) != baseline_hash:
-            issues.append(Issue(path, "SHA-256 does not match the v1.0.0 baseline."))
+            issues.append(Issue(path, "SHA-256 differs from the pinned skill hash."))
     return issues
 
 

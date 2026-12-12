@@ -2,12 +2,12 @@
 
 ## What this project can help with / 지원 범위
 
-설치·업데이트·호출 방법, 문서의 모순 또는 깨진 링크, 합성 예시로 재현되는 스킬 동작
-문제를 지원 범위로 봅니다. 이 스킬은 사실 확인, 법률·의료·보안 전문 자문, 실제 원고의
+설치·업데이트·호출, 문서 오류, 합성 예시로 재현할 수 있는 편집 문제를 다룹니다.
+요청한 작업이 교정·퇴고·재구성 중 무엇인지, 어떤 사실이나 말투가 달라졌는지 알려 주세요. 이 스킬은 사실 확인, 법률·의료·보안 전문 자문, 실제 원고의
 비공개 검토 또는 결과 보장을 제공하지 않습니다.
 
 We can help with installation, updates, invocation, documentation problems, and
-skill behavior reproducible with synthetic examples. This project does not
+skill behavior reproducible with synthetic examples. Tell us which kind of edit you wanted and what changed unexpectedly. This project does not
 provide fact-checking, professional legal/medical/security advice, private
 manuscript review, or guaranteed outcomes.
 

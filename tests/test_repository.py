@@ -82,7 +82,7 @@ def test_validation_accepts_sealed_core_files_with_windows_line_endings(
     # When: the full validator checks the line-ending-translated checkout.
     result = validate_repository(tmp_path)
 
-    # Then: the sealed contents retain their v1.0.0 identity.
+    # Then: checkout line endings do not alter the sealed skill.
     assert_valid(result)
 
 
@@ -137,6 +137,24 @@ def test_validation_reports_missing_expected_document_when_document_is_absent(
 
     # Then: the missing document is reported by its path.
     assert any(issue.path == Path("docs/INSTALL.md") for issue in result.issues)
+
+
+@pytest.mark.parametrize(
+    "filename", ["meaning.md", "privacy.md", "reconstruction.md", "voice.md"]
+)
+def test_missing_reference_blocks_installation_validation(
+    tmp_path: Path, filename: str
+) -> None:
+    # Given: the installed skill would be missing a required editing guide.
+    write_valid_repository(tmp_path)
+    reference = Path("references") / filename
+    (tmp_path / reference).unlink(missing_ok=True)
+
+    # When: the validator checks the package.
+    result = validate_repository(tmp_path)
+
+    # Then: the absent guide is identified by its own path.
+    assert any(issue.path == reference for issue in result.issues)
 
 
 def test_validation_reports_core_hash_mismatch_when_core_file_changes(
