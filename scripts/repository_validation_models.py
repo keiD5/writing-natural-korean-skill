@@ -17,19 +17,22 @@ CORE_HASHES: Final[Mapping[Path, str]] = MappingProxyType(
     {
         Path(
             "SKILL.md"
-        ): "33d8ef1841a3ff3ec50ff8e92afe0b8bbb65183f464e058cea74ee46315346cf",
+        ): "2bb0789cedad43c18c83df7e4e999f3909bde3e38f5da80187afe728844b35cb",
         Path(
             "agents/openai.yaml"
-        ): "777b22adb12936601174e062fdd795decbe4442320fe92e385b092a29509ebe3",
+        ): "e7d45b57d3cf5a8861924947985e8c94dbb3763ac55ac9383983adf2721c000f",
         Path(
-            "references/korean-prose-guide.md"
-        ): "f510f876b989f16b73da598edb17081a66997b5bd3a06ab185a39b6b17b28392",
+            "references/meaning.md"
+        ): "4ef1cb58901343d63a7e1714a8d40b4eed38dd6c14dc570c5e7c631eb664acf5",
         Path(
-            "references/nonfiction-workflow.md"
-        ): "de83f712acdf85a3c83f3400beea4fd6805a6d629370440b1916f68ab224ac74",
+            "references/privacy.md"
+        ): "e840ce051d36f05bc3cb0ebd45e8a29347a1b27511df34dbc87a0f0680b8f662",
         Path(
-            "references/evidence-and-voice.md"
-        ): "0081caed2dcfba00796bb78d211a26d3882dd7bdd4bda945fa54d5553f270f90",
+            "references/reconstruction.md"
+        ): "67a72d31551e9ab589e0a15430dc25a7980a7d9cbc8285301e7d2eeac6546933",
+        Path(
+            "references/voice.md"
+        ): "64c96aefb7f17544dcfaf5766e40b82081e596e1f410bc6bd19a4ce47c42d1ec",
     }
 )
 CORE_FILES: Final = tuple(CORE_HASHES)
